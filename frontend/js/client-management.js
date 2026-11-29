@@ -135,9 +135,38 @@ row.appendChild(actionsCell);
       : "All listed clients are online or have an unknown status.";
   }
 
-  // AP-163 will supply actual client records from the backend.
-  window.ASPMClients = { renderClients };
+  // AP-163: Load registered clients once the backend API is available.
+async function loadClients() {
+  const clientPath = window.ASPM_CONFIG?.CLIENTS_PATH;
 
-  // Do not invent registered clients.
-  renderClients([]);
+  if (!clientPath) {
+    count.textContent = "Client data not loaded";
+    showMessage("Client API connection is pending.");
+    notice.textContent = "Waiting for the client registration API.";
+    return;
+  }
+
+  count.textContent = "Loading clients...";
+  showMessage("Loading registered scanning clients...");
+  notice.textContent = "Checking client connection status...";
+
+  try {
+    const data = await api(clientPath);
+
+    if (!Array.isArray(data)) {
+      throw new Error("Unexpected client API response");
+    }
+
+    renderClients(data);
+  } catch (error) {
+    console.error("Unable to load scanning clients:", error);
+    count.textContent = "Client data unavailable";
+    showMessage("Unable to load registered scanning clients.");
+    notice.textContent = "Client API connection failed.";
+  }
+}
+
+window.ASPMClients = { renderClients, loadClients };
+
+loadClients();
 })();
