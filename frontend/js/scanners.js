@@ -88,12 +88,12 @@ async function toggleScanner(s, btn) {
   try {
     const updated = await api(path, { method: "PATCH" });
 
-    s.enabled =
-      updated && typeof updated.enabled === "boolean"
-        ? updated.enabled
-        : nextEnabled;
+if (!updated || typeof updated.enabled !== "boolean") {
+  throw new Error("Invalid scanner API response");
+}
 
-    render();
+s.enabled = updated.enabled;
+render();
 
   } catch (e) {
     btn.disabled = false;

@@ -39,16 +39,14 @@ public class AspmService {
         this.scannerRepository = scannerRepository;
 
         ScannerEntity semgrep = scannerRepository.findByName("Semgrep")
-            .orElseGet(() -> scannerRepository.save(
-                    new ScannerEntity(
-                        UUID.randomUUID(),
-                        "Semgrep",
-                        "SAST",
-                        true,
-                        "{\"config\":\"auto\"}",
-                        Instant.now()
-                    )
-            ));
+                .orElseGet(() -> scannerRepository.save(
+                        new ScannerEntity(
+                                UUID.randomUUID(),
+                                "Semgrep",
+                                "SAST",
+                                true,
+                                "{\"config\":\"auto\"}",
+                                Instant.now())));
 
         // Temporary solution, may need to be improved later on
         Application payments = applicationRepository.findAll().stream()
@@ -61,7 +59,8 @@ public class AspmService {
                                 "Payments API",
                                 "https://github.com/teamvoid/payments-api")));
 
-        Scan scan = new Scan(UUID.randomUUID(), payments.id(), semgrep.getId(), ScanStatus.COMPLETED, 18, Instant.now());
+        Scan scan = new Scan(UUID.randomUUID(), payments.id(), semgrep.getId(), ScanStatus.COMPLETED, 18,
+                Instant.now());
         scans.put(scan.id(), scan);
         Finding credentialFinding = new Finding(UUID.randomUUID(), payments.id(), Severity.CRITICAL,
                 "Hard-coded credential", FindingStatus.OPEN, Instant.now());
@@ -108,16 +107,28 @@ public class AspmService {
     }
 
     public List<Scanner> scanners() {
-        return scannerRepository.findAll().stream().map(this::toDomain).sorted(Comparator.comparing(Scanner::name)).toList();
+        return scannerRepository.findAll().stream().map(this::toDomain).sorted(Comparator.comparing(Scanner::name))
+                .toList();
+    }
+
+    // AP-155: Enable or disable a scanner in the database
+    public Scanner setScannerEnabled(UUID scannerId, boolean enabled) {
+        ScannerEntity scanner = scannerRepository.findById(scannerId)
+                .orElseThrow(() -> new ResourceNotFoundException("scanner", scannerId));
+
+        scanner.setEnabled(enabled);
+
+        ScannerEntity updated = scannerRepository.save(scanner);
+
+        return toDomain(updated);
     }
 
     private Scanner toDomain(ScannerEntity entity) {
         return new Scanner(
-            entity.getId(),
-            entity.getName(),
-            entity.getType(),
-            entity.isEnabled()
-        );
+                entity.getId(),
+                entity.getName(),
+                entity.getType(),
+                entity.isEnabled());
     }
 
     public List<Scan> scans() {
