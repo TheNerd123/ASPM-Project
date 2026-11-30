@@ -92,4 +92,35 @@ class ApiTests {
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.title", is("Application is inactive")));
     }
+
+    // Checks that registration returns an ID and that the registered client can be retrieved.
+    @Test
+    void canRegisterAndRetrieveScanningClient() throws Exception {
+        String name = "Test Client " + java.util.UUID.randomUUID();
+
+        String response = mockMvc.perform(post("/api/scanning-clients")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"" + name + "\",\"operatingSystem\":\"Linux\"}"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").exists())
+                .andExpect(jsonPath("$.name", is(name)))
+                .andExpect(jsonPath("$.operatingSystem", is("Linux")))
+                .andReturn().getResponse().getContentAsString();
+
+        String clientId = com.jayway.jsonpath.JsonPath.read(response, "$.id");
+
+        mockMvc.perform(get("/api/scanning-clients"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[?(@.id == '" + clientId + "')].name",
+                        is(java.util.List.of(name))));
+    }    
+
+    // Checks that blank required registration information is rejected with HTTP 400.
+    @Test
+    void rejectsScanningClientRegistrationWithBlankName() throws Exception {
+        mockMvc.perform(post("/api/scanning-clients")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\" \",\"operatingSystem\":\"Linux\"}"))
+                .andExpect(status().isBadRequest());
+    }
 }
