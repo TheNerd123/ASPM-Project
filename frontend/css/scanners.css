@@ -7,9 +7,15 @@
 .scanner-table tbody tr:hover td { background: #fafbfe; }
 .scanner-table td.empty { text-align: center; }
 
-.btn.toggle-scanner { min-width: 80px; }
-
 .sr-only {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
+
+/* AP-154: enable/disable control */
+.btn-sm { padding: 5px 12px; font-size: 13px; }
+.btn.toggle:disabled { opacity: .6; cursor: progress; }
+
+/* AP-155: error banner when a toggle fails */
+.toggle-error { margin: 0 0 16px; padding: 10px 14px; border-radius: 8px; font-size: 14px;
+  background: var(--danger-bg, #fdecee); color: var(--danger, #c8333f); border: 1px solid #f3c3c8; }

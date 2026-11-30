@@ -58,6 +58,18 @@ public class AspmController {
         return service.scanners();
     }
 
+    // AP-155: Enable a scanner
+    @PatchMapping({ "/scanners/{scannerId}/enable", "/v1/scanners/{scannerId}/enable" })
+    public Scanner enableScanner(@PathVariable UUID scannerId) {
+        return service.setScannerEnabled(scannerId, true);
+    }
+
+    // AP-155: Disable a scanner
+    @PatchMapping({ "/scanners/{scannerId}/disable", "/v1/scanners/{scannerId}/disable" })
+    public Scanner disableScanner(@PathVariable UUID scannerId) {
+        return service.setScannerEnabled(scannerId, false);
+    }
+
     @GetMapping({ "/scans", "/v1/scans" })
     public List<Scan> scans() {
         return service.scans();
