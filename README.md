@@ -42,9 +42,14 @@ The following diagram shows the planned database structure and relationships for
 
 #### Login Page
 
+The login page allows users to access the ASPM platform.
+
 ![ASPM Login Page](docs/login.png)
 
 #### Security Dashboard
+
+The security dashboard provides a centralized view of
+application security, vulnerability findings, and scan activity.
 
 ![ASPM Security Dashboard](docs/dashboard.png)
 
