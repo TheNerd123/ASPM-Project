@@ -38,9 +38,20 @@ The following diagram shows the planned database structure and relationships for
 
 [Database design documentation](docs/DATABASE_DESIGN.md)
 
-### Project logo and interface images
+### Project Interface Images
 
-**TODO (optional additional visuals):** Add the Team Void/ASPM logo and screenshots of the dashboard, applications page or other project screens. Save them in `docs/images/` and insert their relative image paths here.
+#### Login Page
+
+The login page allows users to access the ASPM platform.
+
+![ASPM Login Page](docs/login.png)
+
+#### Security Dashboard
+
+The security dashboard provides a centralized view of
+application security, vulnerability findings, and scan activity.
+
+![ASPM Security Dashboard](docs/dashboard.png)
 
 ## Running the application locally
 
