@@ -153,8 +153,6 @@ The following milestones are based on the actual [ASPM Jira backlog](https://tea
 
 **Planning note:** Jira does not yet have start and end dates for Sprints 5–8. The dates below are proposed two-week sprint windows for Spring 2027, not confirmed Jira dates. They leave time for product owner feedback and final delivery preparation before May 14, 2027.
 
-**TODO (team confirmation):** Review the proposed dates with the team and update the Jira sprint dates and this README when agreed.
-
 Jira backlog: https://teamvoid.atlassian.net/jira/software/projects/AP/boards/3/backlog
 
 ### Key milestones
