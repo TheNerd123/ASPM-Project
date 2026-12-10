@@ -42,11 +42,11 @@ The following diagram shows the planned database structure and relationships for
 
 #### Login Page
 
-![ASPM Login Page](docs/images/login.png)
+![ASPM Login Page](docs/login.png)
 
 #### Security Dashboard
 
-![ASPM Security Dashboard](docs/images/dashboard.png)
+![ASPM Security Dashboard](docs/dashboard.png)
 
 ## Running the application locally
 
